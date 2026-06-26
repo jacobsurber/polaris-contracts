@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polaris-contracts"
+version = "0.1.0"
+description = "Typed inter-layer contracts for the Polaris stack (Substrate -> Research -> Discovery -> Strategy)"
+requires-python = ">=3.10"
+dependencies = ["jsonschema>=4.0"]
+
+[project.scripts]
+polaris-contracts-validate = "polaris_contracts.validate:main"
+
+[tool.setuptools]
+packages = ["polaris_contracts"]
+
+[tool.setuptools.package-data]
+polaris_contracts = ["schemas/*.schema.json"]

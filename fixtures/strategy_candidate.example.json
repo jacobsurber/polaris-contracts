@@ -1,0 +1,17 @@
+{
+ "ticker": "EXAMPLE",
+ "day": "2026-06-25",
+ "direction": "avoid",
+ "thesis": "Pumped Q5 + recent S-3 offering; squeeze-fade base rate. Long-only venue \u2192 avoid, not short.",
+ "discovery_ref": "EXAMPLE|2026-06-25",
+ "conviction": "watch",
+ "risk_flags": [
+  "dilution_overhang",
+  "squeeze_fade"
+ ],
+ "status": "proposed",
+ "provenance": {
+  "source": "strategy-stub",
+  "schema_version": "2026-06-26"
+ }
+}

@@ -1,0 +1,722 @@
+[
+ {
+  "candidate_id": "NEXR|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "NEXR",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.455604075691412,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 29.71195833204939,
+   "dollar_vol": 359369484.0005567,
+   "float_shares": 4896307.0,
+   "days_to_cover": null,
+   "short_ratio": 0.2954637951075475
+  },
+  "attribution": {
+   "cause": "short-squeeze setup",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": true
+   },
+   "headline": null
+  },
+  "classification": "avoid",
+  "risk_note": "squeeze \u2014 fade-prone (pumps faded ~71% in our window)",
+  "rank": 1,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "5158e84d7101614b1fa2075c3595a1b61326ab0ce7a4d91f91a2fea9fba6fbad"
+ },
+ {
+  "candidate_id": "DSC|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "DSC",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.43374999999999997,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": null,
+   "dollar_vol": 7948328.985897961,
+   "float_shares": null,
+   "days_to_cover": null,
+   "short_ratio": null
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 2,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "624620ada3fa2bd8ee39341cdf907ca0b9e02ff5fc6994ae8c26a0abcb88fb80"
+ },
+ {
+  "candidate_id": "WYHG|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "WYHG",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.4095665171898356,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 8.429706590106898,
+   "dollar_vol": 8905750.6157159,
+   "float_shares": 12582732.0,
+   "days_to_cover": null,
+   "short_ratio": 0.44208030114039076
+  },
+  "attribution": {
+   "cause": "short-squeeze setup",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": true
+   },
+   "headline": null
+  },
+  "classification": "avoid",
+  "risk_note": "squeeze \u2014 fade-prone (pumps faded ~71% in our window)",
+  "rank": 3,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "573a294a3fd2a1b7deb272d85e3f085d01b65c202c151d018f8b05b453559e1b"
+ },
+ {
+  "candidate_id": "KUST|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "KUST",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.33333333333333337,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 182.06790083585665,
+   "dollar_vol": 123125552.54981267,
+   "float_shares": 626860.0,
+   "days_to_cover": null,
+   "short_ratio": 0.35321094206766596
+  },
+  "attribution": {
+   "cause": "SEC 8-K event",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": true,
+    "squeeze": true
+   },
+   "headline": null
+  },
+  "classification": "event-risk",
+  "risk_note": "corporate event \u2014 read the filing",
+  "rank": 4,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "18bb2a6a5dbd4b5f209ab5ff0879e3d9ed06f99ed18d58056cfe84d0c89bf1b3"
+ },
+ {
+  "candidate_id": "ATLN|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "ATLN",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.29675810473815456,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 3.6284236856316747,
+   "dollar_vol": 87146110.657008,
+   "float_shares": 76226809.0,
+   "days_to_cover": 1.05,
+   "short_ratio": 0.5075619309277769
+  },
+  "attribution": {
+   "cause": "SEC financing (offering/shelf)",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": true,
+    "eightk": true,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "avoid",
+  "risk_note": "dilution \u2014 bearish/fragile",
+  "rank": 5,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "66cfccf41e3929f673afc17c1e89d6d87a80b87f86557c5ecd29f9565816be76"
+ },
+ {
+  "candidate_id": "ROC|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "ROC",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.2896039603960396,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 1.5289247407334323,
+   "dollar_vol": 1055907.65579179,
+   "float_shares": 19080127.0,
+   "days_to_cover": null,
+   "short_ratio": 0.22284825176138584
+  },
+  "attribution": {
+   "cause": "SEC 8-K event",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": true,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "event-risk",
+  "risk_note": "corporate event \u2014 read the filing",
+  "rank": 6,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "04dacfc4892b79240027b0b16c3e04585ab9ed88f910bd9d2c3eddf8437d77d6"
+ },
+ {
+  "candidate_id": "LICN|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "LICN",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.2748091603053434,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 2.5820552183617482,
+   "dollar_vol": 2504685.7057328,
+   "float_shares": 16216825.0,
+   "days_to_cover": null,
+   "short_ratio": 0.47649697393446466
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 7,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "ce23bf305955d284173349365ba44391b0ca4f63543bbf6e856421b7696f63f9"
+ },
+ {
+  "candidate_id": "PTLE|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "PTLE",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.27068965517241383,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 17.791657878761324,
+   "dollar_vol": 2318408.94153077,
+   "float_shares": 6140469.0,
+   "days_to_cover": null,
+   "short_ratio": 0.3868381377661725
+  },
+  "attribution": {
+   "cause": "short-squeeze setup",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": true
+   },
+   "headline": null
+  },
+  "classification": "avoid",
+  "risk_note": "squeeze \u2014 fade-prone (pumps faded ~71% in our window)",
+  "rank": 8,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "dd232a615ad67b2a5c3f8850d4fa7c8a1f72c661b011b2a62137485730ad878c"
+ },
+ {
+  "candidate_id": "NDRA|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "NDRA",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.2699490662139219,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 25.719187291163195,
+   "dollar_vol": 2077406.5287426,
+   "float_shares": 1270077.0,
+   "days_to_cover": null,
+   "short_ratio": 0.4321961513344753
+  },
+  "attribution": {
+   "cause": "SEC financing (offering/shelf)",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": true,
+    "eightk": true,
+    "squeeze": true
+   },
+   "headline": null
+  },
+  "classification": "avoid",
+  "risk_note": "dilution \u2014 bearish/fragile",
+  "rank": 9,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "b3e71a10351783799741d44374929ba38c9c4ea473d67ca38a603717941baf6c"
+ },
+ {
+  "candidate_id": "YYGH|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "YYGH",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.26162790697674415,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 0.026998195736347902,
+   "dollar_vol": 2822071.37495315,
+   "float_shares": 3201721.0,
+   "days_to_cover": null,
+   "short_ratio": 0.34205728726963247
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 10,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "5736a5af90904690ed0c07c24bdfd16f8ce5bc797f438644d7db82a0b6d6f75d"
+ },
+ {
+  "candidate_id": "BEZ|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "BEZ",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.24499999999999994,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 0.5828797755426236,
+   "dollar_vol": 12765429.38371395,
+   "float_shares": 430985.0,
+   "days_to_cover": 1.0,
+   "short_ratio": 0.5197488207933701
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 11,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "c8bf9b490b3685e79c0f4f09aa0a039d3e39a7802878555eeae894590e559fcf"
+ },
+ {
+  "candidate_id": "VELL|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "VELL",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.236737400530504,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 3.9108448251510226,
+   "dollar_vol": 4414718.0624308,
+   "float_shares": 40000.0,
+   "days_to_cover": null,
+   "short_ratio": 0.5176367839889116
+  },
+  "attribution": {
+   "cause": "short-squeeze setup",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": true
+   },
+   "headline": null
+  },
+  "classification": "avoid",
+  "risk_note": "squeeze \u2014 fade-prone (pumps faded ~71% in our window)",
+  "rank": 12,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "4b654d67feb8c5a70fd49b74b7c6f9c9dd1b6ad8fe51143be8411325d5111d22"
+ },
+ {
+  "candidate_id": "SPKLW|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "SPKLW",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.2285714285714285,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 1.6221816978442072,
+   "dollar_vol": 1017491.7999999999,
+   "float_shares": 5000000.0,
+   "days_to_cover": null,
+   "short_ratio": 0.5213669355332219
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 13,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "377a790a4efd8ce39c1bd0d235996c6017bf9668b46a3c7bcc2fe9f8c71315b7"
+ },
+ {
+  "candidate_id": "GRPN|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "GRPN",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.22812667740203973,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 2.3777905687974212,
+   "dollar_vol": 89531816.12222847,
+   "float_shares": 37983980.0,
+   "days_to_cover": 5.41,
+   "short_ratio": 0.546896913746244
+  },
+  "attribution": {
+   "cause": "short-squeeze setup",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": true
+   },
+   "headline": null
+  },
+  "classification": "avoid",
+  "risk_note": "squeeze \u2014 fade-prone (pumps faded ~71% in our window)",
+  "rank": 14,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "264c68a6b757891477f0c6f2b5975627438859d2527dbc10f89ac7bbffa8bd54"
+ },
+ {
+  "candidate_id": "AIIO|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "AIIO",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.2225705329153605,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 2.676023874239489,
+   "dollar_vol": 51904330.9166889,
+   "float_shares": 17966028.0,
+   "days_to_cover": 1.0,
+   "short_ratio": 0.484008366400805
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 15,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "614e1d787f7e57eef5ef5027c62f20ec343bdbee2705eeb933fa4f0314a51c5a"
+ },
+ {
+  "candidate_id": "CBRX|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "CBRX",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.21555127216653816,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 2.1606773196779474,
+   "dollar_vol": 3427597.8123246576,
+   "float_shares": 305000.0,
+   "days_to_cover": null,
+   "short_ratio": 0.5731452174407641
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 16,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "3720eaf1b622feb3209826d360d28211942e16add7c687a61b0c2a858b304ca2"
+ },
+ {
+  "candidate_id": "CBRG|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "CBRG",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.21252796420581652,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 2.0410449382956366,
+   "dollar_vol": 43151798.57887712,
+   "float_shares": 10980000.0,
+   "days_to_cover": null,
+   "short_ratio": 0.39503517997404125
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 17,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "56977c02d23482cccbe03d16b9ae51dbaf0b63eac8db597f91694e7f3ca2c55c"
+ },
+ {
+  "candidate_id": "FCUV|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "FCUV",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.21061359867330023,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 6.867709778794944,
+   "dollar_vol": 134985974.73367944,
+   "float_shares": 702811.0,
+   "days_to_cover": 1.0,
+   "short_ratio": 0.40696295805517196
+  },
+  "attribution": {
+   "cause": "SEC 8-K event",
+   "explained": true,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": true,
+    "squeeze": true
+   },
+   "headline": null
+  },
+  "classification": "event-risk",
+  "risk_note": "corporate event \u2014 read the filing",
+  "rank": 18,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "9090f0d86f2b4df419574e4a43b7abd2eb482952ad5a3c22d40a623c91b37439"
+ },
+ {
+  "candidate_id": "BEG|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "BEG",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": -0.21043181243147502,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 0.8929986616572576,
+   "dollar_vol": 8249930.803419455,
+   "float_shares": 335000.0,
+   "days_to_cover": 1.0,
+   "short_ratio": 0.4385560864133544
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 19,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "37b431e78be85d81c09839ef9bcec890503b08f463d69cb15b4157d41f91a89f"
+ },
+ {
+  "candidate_id": "MSTZ|2026-06-25",
+  "run_id": "discovery|2026-06-25|2026-06-26",
+  "ticker": "MSTZ",
+  "day": "2026-06-25",
+  "move": {
+   "intraday": 0.20347222222222208,
+   "overnight": null
+  },
+  "signature": {
+   "rvol": 1.263463653903602,
+   "dollar_vol": 497799158.93730545,
+   "float_shares": 9390000.0,
+   "days_to_cover": null,
+   "short_ratio": 0.4511702063964341
+  },
+  "attribution": {
+   "cause": "UNEXPLAINED",
+   "explained": false,
+   "channels": {
+    "has_news": false,
+    "financing": false,
+    "eightk": false,
+    "squeeze": false
+   },
+   "headline": null
+  },
+  "classification": "watch",
+  "risk_note": "no signal found \u2014 likely thin print or social",
+  "rank": 20,
+  "provenance": {
+   "source": "argus movers+attributions_v3",
+   "schema_version": "2026-06-26"
+  },
+  "candidate_hash": "72fca0855978f8760c6acf80843999e0285d3099aeb6095ef8363bc95114effd"
+ }
+]

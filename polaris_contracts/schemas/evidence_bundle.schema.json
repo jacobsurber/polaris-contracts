@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "polaris/evidence_bundle",
+  "title": "evidence_bundle",
+  "description": "Substrate→Research contract: the complete, point-in-time, grounded evidence for one (security, day). The Research agent narrates over this and MUST NOT invent beyond it.",
+  "type": "object",
+  "required": ["bundle_id", "bundle_hash", "ticker", "as_of", "features", "catalysts", "filings", "insider", "short", "base_rates", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "bundle_id": {"type": "string", "description": "stable identity, e.g. TICKER|as_of"},
+    "bundle_hash": {"type": "string", "description": "sha256 of the canonical bundle (excluding this field) — the auditable fixed-bundle boundary; a research_answer must carry this hash to prove it narrated THIS bundle"},
+    "ticker": {"type": "string"},
+    "as_of": {"type": "string", "format": "date", "description": "decision day; all evidence is strictly as-of this date"},
+    "sector_sic": {"type": ["string", "null"]},
+    "exchange": {"type": ["string", "null"]},
+    "price": {"type": ["number", "null"]},
+    "delisted": {"type": "boolean", "default": false},
+    "features": {
+      "type": "object",
+      "description": "scalar price/volume features (deterministic, from the substrate)",
+      "properties": {
+        "rvol": {"type": ["number", "null"]},
+        "premarket_rvol": {"type": ["number", "null"]},
+        "rs_vs_spy": {"type": ["number", "null"]},
+        "prior_close": {"type": ["number", "null"]},
+        "prior_dollar_vol": {"type": ["number", "null"]},
+        "rank": {"type": ["integer", "null"]}
+      }
+    },
+    "catalysts": {
+      "type": "array",
+      "description": "as-of news catalysts (published strictly before as_of)",
+      "items": {
+        "type": "object",
+        "required": ["date", "type"],
+        "properties": {
+          "date": {"type": "string", "format": "date"},
+          "type": {"type": ["string", "null"]},
+          "direction": {"type": ["string", "null"], "enum": ["bullish", "bearish", "neutral", null]},
+          "headline": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "filings": {
+      "type": "array",
+      "description": "SEC filings (PIT accepted timestamp)",
+      "items": {
+        "type": "object",
+        "required": ["date", "form"],
+        "properties": {
+          "date": {"type": "string", "format": "date"},
+          "form": {"type": "string"},
+          "category": {"type": ["string", "null"], "enum": ["offering", "event", "holder", "other", null]}
+        }
+      }
+    },
+    "insider": {
+      "type": "object",
+      "properties": {
+        "buys_30d": {"type": "integer", "default": 0},
+        "sells_30d": {"type": "integer", "default": 0}
+      }
+    },
+    "short": {
+      "type": "object",
+      "description": "float/short channel",
+      "properties": {
+        "shares_outstanding": {"type": ["number", "null"], "description": "current shares (proxy, NOT point-in-time)"},
+        "dpi": {"type": ["number", "null"]},
+        "short_ratio_asof": {"type": ["number", "null"]},
+        "days_to_cover": {"type": ["number", "null"]}
+      }
+    },
+    "peers": {"type": "array", "items": {"type": "string"}},
+    "pit_caveats": {"type": "array", "items": {"type": "string"}, "description": "fields in this bundle that are CURRENT snapshots, not strictly as-of (honest PIT disclosure for consumers/agents)"},
+    "base_rates": {
+      "type": "object",
+      "description": "DESCRIPTIVE base rates (regime-limited), used to ground claims — never as predictions",
+      "required": ["sample"],
+      "properties": {
+        "sample": {"type": "string", "description": "window/regime/n disclaimer, e.g. '2025-09..2026-06 microcap, regime-limited'"},
+        "reversal_quintile": {
+          "type": "object",
+          "properties": {
+            "q": {"type": ["integer", "null"]},
+            "hist_10d_excess": {"type": ["number", "null"]},
+            "note": {"type": ["string", "null"]}
+          }
+        },
+        "catalysts_present": {"type": "object", "additionalProperties": true}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "schema_version"],
+      "properties": {
+        "source": {"type": "string", "description": "e.g. argus_graph.duckdb v2"},
+        "schema_version": {"type": "string"},
+        "generated_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

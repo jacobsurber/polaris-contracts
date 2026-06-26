@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "polaris/research_answer",
+  "title": "research_answer",
+  "description": "Research-analyst agent output: a grounded narrative over a FIXED evidence_bundle. The LLM writes the explanation; it may NOT introduce facts/numbers absent from the bundle. Descriptive, regime-limited, no buy/sell advice.",
+  "type": "object",
+  "required": ["ticker", "as_of", "question", "answer", "evidence_bundle_ref", "evidence_bundle_hash", "evidence_refs", "claim_confidence", "grounding_note", "faithfulness"],
+  "additionalProperties": false,
+  "properties": {
+    "faithfulness": {"type": "object", "required": ["faithful", "method"], "description": "output-faithfulness check: deterministic number/ticker screen + independent LLM-judge entailment",
+      "properties": {"faithful": {"type": "boolean"}, "method": {"type": "string"}, "screen": {"type": ["object","null"]}, "judge": {"type": ["object","null"]}}},
+    "evidence_bundle_ref": {"type": "string", "description": "bundle_id of the evidence_bundle this answer narrated"},
+    "evidence_bundle_hash": {"type": "string", "description": "bundle_hash of that bundle. Proves INPUT PROVENANCE (which fixed bundle was narrated) — NOT output faithfulness. Faithfulness of the prose requires a separate deterministic verifier (follow-up)."},
+    "ticker": {"type": "string"},
+    "as_of": {"type": "string", "format": "date"},
+    "question": {"type": "string"},
+    "answer": {"type": "string", "description": "the grounded brief (prose)"},
+    "evidence_refs": {
+      "type": "array",
+      "description": "which evidence_bundle elements the answer relied on",
+      "items": {"type": "string"}
+    },
+    "base_rates": {"type": "object", "additionalProperties": true, "description": "the descriptive base rates cited"},
+    "uncertainties": {"type": "array", "items": {"type": "string"}},
+    "claim_confidence": {"type": "string", "enum": ["strong", "limited", "thin", "exploratory"]},
+    "grounding_note": {"type": "string", "description": "the window/regime/sample disclaimer carried into the answer"},
+    "model": {"type": ["string", "null"]},
+    "generated_at": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,156 @@
+{
+ "bundle_id": "SPCE|2026-06-03",
+ "bundle_hash": "9e927bb991973a6bc1333cea69809721a6d704feb49813fb7fa6eee00761363e",
+ "ticker": "SPCE",
+ "as_of": "2026-06-03",
+ "sector_sic": "4700",
+ "exchange": "XNYS",
+ "price": 4.59,
+ "delisted": false,
+ "features": {
+  "rvol": 3.444,
+  "premarket_rvol": null,
+  "rs_vs_spy": 0.2957,
+  "prior_close": 4.59,
+  "prior_dollar_vol": 594310712.0,
+  "rank": 16
+ },
+ "catalysts": [
+  {
+   "date": "2026-06-01",
+   "type": "pump_momentum",
+   "direction": "bullish",
+   "headline": "Virgin Galactic Stock Rallies 180% In A Month \u2014 Short Sellers Feel The Heat"
+  },
+  {
+   "date": "2026-05-31",
+   "type": "macro",
+   "direction": "bullish",
+   "headline": "Consumer Tech News (May 25-29): Dell, IBM, CrowdStrike, Meta Lead Big Tech AI Push"
+  },
+  {
+   "date": "2026-05-28",
+   "type": "pump_momentum",
+   "direction": "bullish",
+   "headline": "Virgin Galactic Stock Lifts Off After-Hours \u2014 Here's Why"
+  },
+  {
+   "date": "2026-05-22",
+   "type": "macro",
+   "direction": "bullish",
+   "headline": "S&P 500 Rally Defies Weak Sentiment and Hawkish Fed Signals"
+  },
+  {
+   "date": "2026-05-12",
+   "type": "macro",
+   "direction": "bearish",
+   "headline": "SpaceX IPO Could Put Weak Space Stocks 'Into Obscurity,' Rocket Lab CFO Says"
+  },
+  {
+   "date": "2026-04-06",
+   "type": "macro",
+   "direction": "bullish",
+   "headline": "Wall Street Waits On Potential Ceasefire, Micron Leads Memory Stocks Higher: What's Moving Markets Monday?"
+  },
+  {
+   "date": "2026-03-31",
+   "type": "pump_momentum",
+   "direction": "bullish",
+   "headline": "Why Virgin Galactic Stock Rocketed Today"
+  },
+  {
+   "date": "2026-03-31",
+   "type": "macro",
+   "direction": "bullish",
+   "headline": "Stock Market Today: S&P 500, Nasdaq Futures Up As Trump Hints At Iran War End Even If Hormuz Remains Closed\u2014 Allbirds, Rocket Labs, In Focus (UPDATED)"
+  }
+ ],
+ "filings": [
+  {
+   "date": "2026-06-02",
+   "form": "8-K",
+   "category": "event"
+  },
+  {
+   "date": "2026-05-28",
+   "form": "8-K",
+   "category": "event"
+  },
+  {
+   "date": "2026-05-18",
+   "form": "8-K",
+   "category": "event"
+  },
+  {
+   "date": "2026-05-14",
+   "form": "S-3",
+   "category": "offering"
+  },
+  {
+   "date": "2026-05-14",
+   "form": "8-K",
+   "category": "event"
+  },
+  {
+   "date": "2026-04-30",
+   "form": "8-K",
+   "category": "event"
+  },
+  {
+   "date": "2026-04-24",
+   "form": "8-K",
+   "category": "event"
+  },
+  {
+   "date": "2026-04-21",
+   "form": "8-K",
+   "category": "event"
+  }
+ ],
+ "insider": {
+  "buys_30d": 1,
+  "sells_30d": 0
+ },
+ "short": {
+  "shares_outstanding": 100683438.0,
+  "dpi": null,
+  "short_ratio_asof": null,
+  "days_to_cover": null
+ },
+ "peers": [
+  "CLOV",
+  "RKLB"
+ ],
+ "base_rates": {
+  "sample": "2025-09..2026-06 microcap window, ONE regime \u2014 descriptive, regime-limited, not predictive",
+  "reversal_quintile": {
+   "q": 5,
+   "hist_10d_excess": -0.025,
+   "note": "inverted-U: Q1 & Q5 fade, Q2-3 outperform"
+  },
+  "catalysts_present": {
+   "pump_momentum": {
+    "n": 140,
+    "mean_exc10": -0.0579,
+    "fade_rate": 0.707,
+    "confidence": "strong"
+   },
+   "macro": {
+    "n": 141,
+    "mean_exc10": -0.0338,
+    "fade_rate": 0.596,
+    "confidence": "strong"
+   }
+  }
+ },
+ "pit_caveats": [
+  "short.shares_outstanding = CURRENT shares (not point-in-time)",
+  "peers = CURRENT related-companies graph (not as-of)",
+  "delisted: no delisting data in v2 (always false) \u2014 absence is NOT proof the security was active as-of"
+ ],
+ "provenance": {
+  "source": "argus_graph.duckdb v2",
+  "schema_version": "2026-06-26",
+  "generated_at": null
+ }
+}

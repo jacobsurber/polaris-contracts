@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "polaris/discovery_candidate",
+  "title": "discovery_candidate",
+  "description": "Discovery layer output: one market-wide mover with its DETERMINISTIC signature + attributed cause. The Discovery-narrator agent may write 'why' prose over this but MUST NOT change the ranking or the attributed cause.",
+  "type": "object",
+  "required": ["candidate_id", "run_id", "ticker", "day", "move", "signature", "attribution", "rank"],
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {"type": "string", "description": "stable identity, e.g. TICKER|day"},
+    "candidate_hash": {"type": "string", "description": "sha256 of the deterministic fields (excludes narration + this field) — tamper-evidence that the narrator didn't change facts/rank"},
+    "run_id": {"type": "string", "description": "the deterministic discovery run that produced this ranking"},
+    "narration": {"type": ["string", "null"], "description": "optional cold-path agent 'why' — narrates the fixed record, does not change cause/rank"},
+    "ticker": {"type": "string"},
+    "day": {"type": "string", "format": "date"},
+    "move": {
+      "type": "object",
+      "required": ["intraday"],
+      "properties": {
+        "intraday": {"type": "number", "description": "(close-open)/open on day"},
+        "overnight": {"type": ["number", "null"]}
+      }
+    },
+    "signature": {
+      "type": "object",
+      "description": "deterministic liquidity/volume/float signals",
+      "properties": {
+        "rvol": {"type": ["number", "null"]},
+        "dollar_vol": {"type": ["number", "null"]},
+        "float_shares": {"type": ["number", "null"]},
+        "days_to_cover": {"type": ["number", "null"]},
+        "short_ratio": {"type": ["number", "null"]}
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "required": ["cause", "explained"],
+      "properties": {
+        "cause": {"type": "string", "description": "primary attributed cause (deterministic priority)",
+          "enum": ["SEC financing (offering/shelf)", "news catalyst", "SEC 8-K event", "short-squeeze setup", "low-float squeeze", "volume spike", "UNEXPLAINED"]},
+        "explained": {"type": "boolean"},
+        "channels": {
+          "type": "object",
+          "properties": {
+            "has_news": {"type": "boolean"},
+            "financing": {"type": "boolean"},
+            "eightk": {"type": "boolean"},
+            "squeeze": {"type": "boolean"}
+          }
+        },
+        "headline": {"type": ["string", "null"]}
+      }
+    },
+    "classification": {"type": ["string", "null"], "enum": ["watch", "avoid", "event-risk", "possible-long", null]},
+    "risk_note": {"type": ["string", "null"], "description": "base-rate-grounded risk read (descriptive, regime-limited)"},
+    "rank": {"type": "integer", "description": "rank within the day's board (deterministic)"},
+    "provenance": {
+      "type": "object",
+      "properties": {"source": {"type": "string"}, "schema_version": {"type": "string"}}
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "polaris/strategy_candidate",
+  "title": "strategy_candidate",
+  "description": "Strategy layer (STUB — the aspirational cap). An opinion over an already-scored discovery_candidate. Execution/risk/sizing stay deterministic downstream; this carries the thesis only. Long-only (RH).",
+  "type": "object",
+  "required": ["ticker", "day", "direction", "thesis", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "ticker": {"type": "string"},
+    "day": {"type": "string", "format": "date"},
+    "direction": {"type": "string", "enum": ["long", "avoid"], "description": "RH long-only: long or avoid (no shorts)"},
+    "thesis": {"type": "string", "description": "grounded rationale referencing discovery_candidate + base rates"},
+    "discovery_ref": {"type": ["string", "null"], "description": "ticker|day of the source discovery_candidate"},
+    "conviction": {"type": ["string", "null"], "enum": ["watch", "low", "medium", "high", null]},
+    "risk_flags": {"type": "array", "items": {"type": "string"}},
+    "status": {"type": "string", "enum": ["proposed", "paper", "rejected"]},
+    "provenance": {"type": "object", "properties": {"source": {"type": "string"}, "schema_version": {"type": "string"}}}
+  }
+}
