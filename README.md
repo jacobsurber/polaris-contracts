@@ -27,11 +27,22 @@ narrate/opine over a **fixed** artifact and may never change facts or rankings.
 - **strategy_candidate** — Strategy (stub). Long-only opinion over a discovery_candidate.
 
 ## Use it
+
+**Python** (`polaris_contracts/`):
 ```python
 from polaris_contracts import schema, validate, SCHEMA_NAMES
 validate(my_evidence_bundle, "evidence_bundle")   # raises on violation
 ```
 Install (editable, from a consumer's venv): `pip install -e /path/to/polaris-contracts`
+
+**TypeScript** (`ts/`, `@jacob/polaris-contracts`) — generated from the same schemas:
+```ts
+import { validate, isValid, type EvidenceBundle } from '@jacob/polaris-contracts';
+validate(bundle, 'evidence_bundle');   // throws ContractValidationError on violation
+```
+Build: `cd ts && pnpm install && pnpm run build`. `pnpm run generate` regenerates
+`src/generated/{types,schemas}.ts` from `../polaris_contracts/schemas/*.schema.json`
+(committed; never hand-edit). Consume from Polaris via a `file:`/git dependency.
 
 ## Verify
 - Validate golden fixtures: `polaris-contracts-validate` (or `python -m polaris_contracts.validate`)
@@ -41,9 +52,11 @@ The **emit↔schema drift guard** (runs each producer's emit code live against t
 schemas) lives WITH each emitter (e.g. the argus graph test suite), not here —
 this package stays pure (schemas + jsonschema only).
 
-## Generated clients (TODO)
-- TS client for Polaris (MPM-663): generate from `schemas/*.schema.json` via
-  json-schema-to-typescript.
+## Generated clients
+- **Python** — this package (hand-written thin wrapper over the schemas).
+- **TypeScript** — `ts/` (`@jacob/polaris-contracts`); types + inlined schemas
+  generated from `schemas/*.schema.json` via json-schema-to-typescript, runtime
+  validation via ajv. Polaris consumes this (MPM-663).
 
 ## Queued schema follow-ups (Codex)
 date-time timestamps · typed `base_rates` · stable `$id` URIs + semver.
