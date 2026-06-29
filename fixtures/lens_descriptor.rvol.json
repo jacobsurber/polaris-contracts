@@ -1,0 +1,26 @@
+{
+  "lens_id": "rvol",
+  "title": "Relative Volume (time-of-day)",
+  "description": "Surfaces names trading at unusual volume versus their own trailing time-of-day baseline, across pre-market, regular, and post-market sessions. Built on Polygon/Massive minute bars; no target told to it.",
+  "salience_axis": "cumulative volume vs the ticker's own trailing-20-session time-of-day baseline",
+  "select_signature": "select(as_of_date, params) -> [{ticker, lens_score, lens_rank, daily_rvol, intraday_rvol, premarket_rvol}]",
+  "params_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "baseline_sessions": {"type": "integer", "default": 20},
+      "bucket_minutes": {"type": "integer", "enum": [1, 5], "default": 5},
+      "session": {"type": "string", "enum": ["premarket", "regular", "postmarket", "daily"], "default": "regular"},
+      "min_rvol": {"type": "number", "default": 1.0}
+    }
+  },
+  "output_fields": ["lens_score", "lens_rank", "daily_rvol", "intraday_rvol", "premarket_rvol"],
+  "pit_safe": true,
+  "survivorship_free": true,
+  "leakage_audited": false,
+  "graded_by": ["coverage", "calibration", "base_rate_precision_at_k", "orthogonality"],
+  "status": "proposed",
+  "implemented_by": null,
+  "requested_by_request_id": null,
+  "provenance": {"source": "polaris", "schema_version": "1.0.0"}
+}

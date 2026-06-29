@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "polaris/lens_descriptor",
+  "title": "lens_descriptor",
+  "description": "A Polaris discovery LENS as advertised on the menu Argus orders from. A lens is a deterministic, PIT, leakage-safe SELECTION over the survivorship-free universe — select(as_of, params) -> ranked candidates — that surfaces SALIENCE on one axis WITHOUT being told a target. Discovery != edge: a lens is graded by how faithfully it surfaces what is salient, never by whether trading it makes money. That guardrail is enforced here — `graded_by` cannot contain a return/Sharpe metric. Whether a lens is edge is Argus's question, answered in Argus's strategy validation, never in Polaris.",
+  "type": "object",
+  "required": ["lens_id", "title", "salience_axis", "params_schema", "pit_safe", "survivorship_free", "graded_by", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "lens_id": {"type": "string", "description": "stable identifier, e.g. 'rvol', 'capital_pressure', 'graph_anomaly'"},
+    "title": {"type": "string"},
+    "description": {"type": "string", "description": "what this lens surfaces and how"},
+    "salience_axis": {"type": "string", "description": "the single axis of unusualness this lens ranks by — surprise-vs-baseline, target-free (e.g. 'volume vs own time-of-day baseline', 'capital-structure stress vs peers')"},
+    "select_signature": {"type": "string", "default": "select(as_of_date, params) -> [{ticker, lens_score, lens_rank, ...}]", "description": "the uniform lens call shape"},
+    "params_schema": {"type": "object", "additionalProperties": true, "description": "JSON Schema for this lens's params object (thresholds/windows Argus may tune); Polaris owns defaults, Argus owns the values"},
+    "output_fields": {"type": "array", "items": {"type": "string"}, "description": "fields each candidate carries beyond ticker (e.g. lens_score, lens_rank, the raw salience stat)"},
+    "pit_safe": {"type": "boolean", "description": "honors the EPIC-12 point-in-time replay contract — baseline strictly before as_of"},
+    "survivorship_free": {"type": "boolean", "description": "runs over the PIT survivorship-free universe (includes dead names)"},
+    "leakage_audited": {"type": "boolean", "default": false, "description": "has passed the matched-control / walk-forward leakage gate"},
+    "graded_by": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "enum": ["coverage", "calibration", "orthogonality", "faithfulness", "base_rate_precision_at_k", "novelty", "stability", "leakage_safety"]},
+      "description": "salience/faithfulness metrics ONLY. The enum deliberately excludes return/Sharpe/PnL — a Polaris lens is structurally forbidden from claiming an edge grade. Edge belongs to Argus. This is the machine-enforced discovery!=edge guardrail."
+    },
+    "status": {"type": "string", "enum": ["registered", "proposed", "experimental", "deprecated"], "description": "'proposed' = requested by Argus, not yet built; 'registered' = live on the menu"},
+    "implemented_by": {"type": ["string", "null"], "description": "the producing module/file, e.g. 'polaris-research/inplay.py' or 'packages/core/src/modules/Rvol.ts'"},
+    "requested_by_request_id": {"type": ["string", "null"], "description": "for proposed lenses: the lens_request that asked for it"},
+    "provenance": {
+      "type": "object",
+      "properties": {"source": {"type": "string"}, "schema_version": {"type": "string"}}
+    }
+  }
+}

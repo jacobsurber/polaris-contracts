@@ -174,6 +174,171 @@ export interface EvidenceBundle {
 }
 
 /**
+ * A Polaris discovery LENS as advertised on the menu Argus orders from. A lens is a deterministic, PIT, leakage-safe SELECTION over the survivorship-free universe — select(as_of, params) -> ranked candidates — that surfaces SALIENCE on one axis WITHOUT being told a target. Discovery != edge: a lens is graded by how faithfully it surfaces what is salient, never by whether trading it makes money. That guardrail is enforced here — `graded_by` cannot contain a return/Sharpe metric. Whether a lens is edge is Argus's question, answered in Argus's strategy validation, never in Polaris.
+ */
+export interface LensDescriptor {
+  /**
+   * stable identifier, e.g. 'rvol', 'capital_pressure', 'graph_anomaly'
+   */
+  lens_id: string;
+  title: string;
+  /**
+   * what this lens surfaces and how
+   */
+  description?: string;
+  /**
+   * the single axis of unusualness this lens ranks by — surprise-vs-baseline, target-free (e.g. 'volume vs own time-of-day baseline', 'capital-structure stress vs peers')
+   */
+  salience_axis: string;
+  /**
+   * the uniform lens call shape
+   */
+  select_signature?: string;
+  /**
+   * JSON Schema for this lens's params object (thresholds/windows Argus may tune); Polaris owns defaults, Argus owns the values
+   */
+  params_schema: {
+    [k: string]: unknown;
+  };
+  /**
+   * fields each candidate carries beyond ticker (e.g. lens_score, lens_rank, the raw salience stat)
+   */
+  output_fields?: string[];
+  /**
+   * honors the EPIC-12 point-in-time replay contract — baseline strictly before as_of
+   */
+  pit_safe: boolean;
+  /**
+   * runs over the PIT survivorship-free universe (includes dead names)
+   */
+  survivorship_free: boolean;
+  /**
+   * has passed the matched-control / walk-forward leakage gate
+   */
+  leakage_audited?: boolean;
+  /**
+   * salience/faithfulness metrics ONLY. The enum deliberately excludes return/Sharpe/PnL — a Polaris lens is structurally forbidden from claiming an edge grade. Edge belongs to Argus. This is the machine-enforced discovery!=edge guardrail.
+   *
+   * @minItems 1
+   */
+  graded_by: [
+    (
+      | 'coverage'
+      | 'calibration'
+      | 'orthogonality'
+      | 'faithfulness'
+      | 'base_rate_precision_at_k'
+      | 'novelty'
+      | 'stability'
+      | 'leakage_safety'
+    ),
+    ...(
+      | 'coverage'
+      | 'calibration'
+      | 'orthogonality'
+      | 'faithfulness'
+      | 'base_rate_precision_at_k'
+      | 'novelty'
+      | 'stability'
+      | 'leakage_safety'
+    )[]
+  ];
+  /**
+   * 'proposed' = requested by Argus, not yet built; 'registered' = live on the menu
+   */
+  status: 'registered' | 'proposed' | 'experimental' | 'deprecated';
+  /**
+   * the producing module/file, e.g. 'polaris-research/inplay.py' or 'packages/core/src/modules/Rvol.ts'
+   */
+  implemented_by?: string | null;
+  /**
+   * for proposed lenses: the lens_request that asked for it
+   */
+  requested_by_request_id?: string | null;
+  provenance?: {
+    source?: string;
+    schema_version?: string;
+  };
+}
+
+/**
+ * Argus -> Polaris. The order Argus places against the lens menu. Two kinds: 'invoke' runs an existing lens (lens_id + params + as_of) and gets back a ranked candidate set; 'propose' asks Polaris to CREATE a new lens that does not exist yet, describing the salience axis Argus wants surfaced and the strategy hypothesis driving the ask. Argus never tells Polaris a target to find and never asks 'is this edge' — it asks for a lens of information, then decides edge on its own side. Polaris owns whether/how to build a proposed lens (PIT/leakage-safe, salience-graded); Argus owns what it does with the candidates.
+ */
+export type LensRequest = {
+  [k: string]: unknown;
+} & {
+  /**
+   * stable id for this request
+   */
+  request_id: string;
+  /**
+   * consumer identity, typically 'argus'
+   */
+  requested_by: string;
+  /**
+   * 'invoke' an existing lens, or 'propose' a new one to be created
+   */
+  kind: 'invoke' | 'propose';
+  /**
+   * point-in-time date for the selection (required for 'invoke'); lens runs as if standing on this date
+   */
+  as_of?: string | null;
+  /**
+   * which menu lens to run (required for 'invoke')
+   */
+  lens_id?: string | null;
+  /**
+   * lens-specific params (thresholds/windows) — validated downstream against the lens's params_schema
+   */
+  params?: {
+    [k: string]: unknown;
+  };
+  /**
+   * scope of the selection — eligibility filter, NOT a target
+   */
+  universe?: {
+    /**
+     * e.g. 'all', 'small_cap', 'rh_tradeable' (Robinhood-tradeable only)
+     */
+    scope?: string;
+    max_results?: number | null;
+  };
+  /**
+   * for kind='propose': the new lens Argus wants Polaris to build
+   */
+  proposed_lens?: {
+    /**
+     * proposed lens_id
+     */
+    name: string;
+    /**
+     * the surprise-vs-baseline axis to surface, target-free
+     */
+    salience_axis: string;
+    /**
+     * data sources the lens would need (e.g. 'options OI', 'Form 4', 'minute bars')
+     */
+    inputs?: string[];
+    /**
+     * how 'unusual' is defined — surprise relative to WHICH baseline
+     */
+    salience_definition?: string | null;
+    /**
+     * why Argus wants this lens — the strategy hypothesis it intends to test with it (recorded for context; does NOT make the lens an edge claim)
+     */
+    rationale: string;
+    /**
+     * Argus's priority hint
+     */
+    priority?: number | null;
+  } | null;
+  provenance?: {
+    source?: string;
+    schema_version?: string;
+  };
+};
+
+/**
  * Research-analyst agent output: a grounded narrative over a FIXED evidence_bundle. The LLM writes the explanation; it may NOT introduce facts/numbers absent from the bundle. Descriptive, regime-limited, no buy/sell advice.
  */
 export interface ResearchAnswer {

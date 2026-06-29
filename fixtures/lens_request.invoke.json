@@ -1,0 +1,10 @@
+{
+  "request_id": "argus-2026-06-28-rvol-smallcap-001",
+  "requested_by": "argus",
+  "kind": "invoke",
+  "as_of": "2026-06-26",
+  "lens_id": "rvol",
+  "params": {"session": "premarket", "min_rvol": 3.0, "baseline_sessions": 20},
+  "universe": {"scope": "rh_tradeable", "max_results": 50},
+  "provenance": {"source": "argus", "schema_version": "1.0.0"}
+}

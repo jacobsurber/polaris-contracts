@@ -27,6 +27,8 @@ SCHEMA_NAMES = (
     "discovery_candidate",
     "research_answer",
     "strategy_candidate",
+    "lens_descriptor",
+    "lens_request",
 )
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

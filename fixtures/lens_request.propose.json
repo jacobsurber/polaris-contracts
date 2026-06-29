@@ -1,0 +1,14 @@
+{
+  "request_id": "argus-2026-06-28-propose-gamma-pin-001",
+  "requested_by": "argus",
+  "kind": "propose",
+  "proposed_lens": {
+    "name": "gamma_pin_proximity",
+    "salience_axis": "distance from the nearest high-open-interest options strike vs the strike's gamma weight",
+    "inputs": ["options open interest by strike", "spot price", "minute bars"],
+    "salience_definition": "surprise = how tightly price is pinned to a dominant-gamma strike relative to the name's own trailing pin-distance distribution",
+    "rationale": "Argus wants to test whether names pinned near heavy-gamma strikes mean-revert into expiry; needs the salience lens first, will validate edge on its own side.",
+    "priority": 2
+  },
+  "provenance": {"source": "argus", "schema_version": "1.0.0"}
+}

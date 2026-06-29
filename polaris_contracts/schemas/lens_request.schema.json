@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "polaris/lens_request",
+  "title": "lens_request",
+  "description": "Argus -> Polaris. The order Argus places against the lens menu. Two kinds: 'invoke' runs an existing lens (lens_id + params + as_of) and gets back a ranked candidate set; 'propose' asks Polaris to CREATE a new lens that does not exist yet, describing the salience axis Argus wants surfaced and the strategy hypothesis driving the ask. Argus never tells Polaris a target to find and never asks 'is this edge' — it asks for a lens of information, then decides edge on its own side. Polaris owns whether/how to build a proposed lens (PIT/leakage-safe, salience-graded); Argus owns what it does with the candidates.",
+  "type": "object",
+  "required": ["request_id", "requested_by", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {"type": "string", "description": "stable id for this request"},
+    "requested_by": {"type": "string", "description": "consumer identity, typically 'argus'"},
+    "kind": {"type": "string", "enum": ["invoke", "propose"], "description": "'invoke' an existing lens, or 'propose' a new one to be created"},
+    "as_of": {"type": ["string", "null"], "format": "date", "description": "point-in-time date for the selection (required for 'invoke'); lens runs as if standing on this date"},
+    "lens_id": {"type": ["string", "null"], "description": "which menu lens to run (required for 'invoke')"},
+    "params": {"type": "object", "additionalProperties": true, "description": "lens-specific params (thresholds/windows) — validated downstream against the lens's params_schema"},
+    "universe": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "scope of the selection — eligibility filter, NOT a target",
+      "properties": {
+        "scope": {"type": "string", "description": "e.g. 'all', 'small_cap', 'rh_tradeable' (Robinhood-tradeable only)"},
+        "max_results": {"type": ["integer", "null"]}
+      }
+    },
+    "proposed_lens": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "for kind='propose': the new lens Argus wants Polaris to build",
+      "required": ["name", "salience_axis", "rationale"],
+      "properties": {
+        "name": {"type": "string", "description": "proposed lens_id"},
+        "salience_axis": {"type": "string", "description": "the surprise-vs-baseline axis to surface, target-free"},
+        "inputs": {"type": "array", "items": {"type": "string"}, "description": "data sources the lens would need (e.g. 'options OI', 'Form 4', 'minute bars')"},
+        "salience_definition": {"type": ["string", "null"], "description": "how 'unusual' is defined — surprise relative to WHICH baseline"},
+        "rationale": {"type": "string", "description": "why Argus wants this lens — the strategy hypothesis it intends to test with it (recorded for context; does NOT make the lens an edge claim)"},
+        "priority": {"type": ["integer", "null"], "description": "Argus's priority hint"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {"source": {"type": "string"}, "schema_version": {"type": "string"}}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "invoke"}}, "required": ["kind"]},
+      "then": {"required": ["lens_id", "as_of"]}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "propose"}}, "required": ["kind"]},
+      "then": {"required": ["proposed_lens"]}
+    }
+  ]
+}
